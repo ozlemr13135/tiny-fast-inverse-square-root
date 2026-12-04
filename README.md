@@ -30,3 +30,10 @@ Returns an approximation of `1 / Math.sqrt(x)` for a positive finite number `x`.
 ### `fastInverseSqrtDouble(x: number): number`
 
 An alias for `fastInverseSqrt`, provided for API symmetry. It currently returns the same result.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
